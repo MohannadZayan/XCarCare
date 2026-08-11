@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="./image-slot.js"></script>
+  <style>
+    body { margin: 0; scroll-behavior: smooth; }
+    * { box-sizing: border-box; }
+    a { color: inherit; text-decoration: none; }
+    ::selection { background: oklch(0.72 0.13 75 / 0.35); }
+    @keyframes xcc-fade-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 860px) {
+      .xcc-desktop-nav { display: none !important; }
+      .xcc-hamburger { display: flex !important; }
+    }
+    @media (max-width: 760px) {
+      .xcc-2col { grid-template-columns: 1fr !important; }
+      .xcc-gallery-grid { grid-template-columns: repeat(2,1fr) !important; grid-template-rows: repeat(3,200px) !important; }
+      .xcc-gal-big { grid-column: span 2 !important; grid-row: span 1 !important; }
+      .xcc-pad-lg { padding-left: 24px !important; padding-right: 24px !important; }
+      .xcc-nav { padding-left: 24px !important; padding-right: 24px !important; }
+    }
+  </style>
+</helmet>
+
+<div style="background:oklch(0.14 0.005 260);color:oklch(0.95 0.004 260);font-family:'Manrope',sans-serif;overflow-x:hidden;position:relative;min-height:100vh">
+
+  <!-- NAVBAR -->
+  <nav class="xcc-nav" style="position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:20px 48px;background:{{ navBg }};backdrop-filter:blur(10px);border-bottom:1px solid oklch(1 0 0 / 0.06);transition:background 0.3s ease">
+    <a href="#home" style="font-family:'Marcellus',serif;font-size:22px;letter-spacing:2px;color:oklch(0.97 0.004 260)">X CAR CARE</a>
+    <div style="display:flex;align-items:center;gap:40px" class="xcc-desktop-nav">
+      <a href="#home" style="font-size:14px;font-weight:500;color:oklch(0.8 0.006 260)" style-hover="color:oklch(0.97 0.004 260)">Home</a>
+      <a href="#services" style="font-size:14px;font-weight:500;color:oklch(0.8 0.006 260)" style-hover="color:oklch(0.97 0.004 260)">Services</a>
+      <a href="#gallery" style="font-size:14px;font-weight:500;color:oklch(0.8 0.006 260)" style-hover="color:oklch(0.97 0.004 260)">Gallery</a>
+      <a href="#about" style="font-size:14px;font-weight:500;color:oklch(0.8 0.006 260)" style-hover="color:oklch(0.97 0.004 260)">About</a>
+      <a href="#location" style="font-size:14px;font-weight:500;color:oklch(0.8 0.006 260)" style-hover="color:oklch(0.97 0.004 260)">Contact</a>
+      <a href="{{ bookUrl }}" target="_blank" rel="noopener" style="background:{{ accentColor }};color:oklch(0.16 0.01 75);font-size:14px;font-weight:700;padding:12px 26px;border-radius:2px;letter-spacing:0.3px" style-hover="opacity:0.88">Book Appointment</a>
+    </div>
+    <button onClick="{{ toggleMobileMenu }}" aria-label="Menu" style="display:none;background:none;border:none;cursor:pointer;padding:8px;flex-direction:column;gap:5px" class="xcc-hamburger">
+      <span style="display:block;width:26px;height:2px;background:oklch(0.95 0.004 260)"></span>
+      <span style="display:block;width:26px;height:2px;background:oklch(0.95 0.004 260)"></span>
+      <span style="display:block;width:18px;height:2px;background:oklch(0.95 0.004 260)"></span>
+    </button>
+  </nav>
+
+  <sc-if value="{{ mobileMenuOpen }}">
+    <div style="position:fixed;inset:0;top:73px;background:oklch(0.13 0.005 260 / 0.98);z-index:99;display:flex;flex-direction:column;padding:32px 32px;gap:28px">
+      <a href="#home" onClick="{{ closeMobileMenu }}" style="font-size:22px;font-weight:600">Home</a>
+      <a href="#services" onClick="{{ closeMobileMenu }}" style="font-size:22px;font-weight:600">Services</a>
+      <a href="#gallery" onClick="{{ closeMobileMenu }}" style="font-size:22px;font-weight:600">Gallery</a>
+      <a href="#about" onClick="{{ closeMobileMenu }}" style="font-size:22px;font-weight:600">About</a>
+      <a href="#location" onClick="{{ closeMobileMenu }}" style="font-size:22px;font-weight:600">Contact</a>
+      <a href="{{ bookUrl }}" target="_blank" rel="noopener" onClick="{{ closeMobileMenu }}" style="margin-top:12px;background:{{ accentColor }};color:oklch(0.16 0.01 75);text-align:center;padding:16px;border-radius:2px;font-weight:700;font-size:16px">Book Appointment</a>
+    </div>
+  </sc-if>
+
+  <!-- HERO -->
+  <section id="home" style="position:relative;height:100vh;min-height:640px;display:flex;align-items:center">
+    <div style="position:absolute;inset:0;z-index:0">
+      <image-slot id="hero-bg" shape="rect" placeholder="HERO: wide shot, dark garage, glossy car under studio light" src="https://images.unsplash.com/photo-1751362395015-1e879b68b482?fm=jpg&q=80&w=2400&auto=format&fit=crop" credit="Photo by Ryno Marais on Unsplash" credit-href="https://unsplash.com/@ryno_marais" style="width:100%;height:100%"></image-slot>
+      <div style="position:absolute;inset:0;background:linear-gradient(100deg, oklch(0.1 0.005 260 / 0.92) 10%, oklch(0.1 0.005 260 / 0.55) 55%, oklch(0.1 0.005 260 / 0.25) 100%);pointer-events:none"></div>
+    </div>
+    <div class="xcc-pad-lg" style="position:relative;z-index:1;max-width:1400px;margin:0 auto;width:100%;padding:0 48px">
+      <div style="max-width:640px;animation:xcc-fade-up 0.8s ease both">
+        <div style="font-size:13px;letter-spacing:3px;color:{{ accentColor }};font-weight:700;margin-bottom:20px;text-transform:uppercase">Nasr City, Cairo</div>
+        <h1 style="font-family:'Marcellus',serif;font-size:clamp(36px,5.5vw,64px);line-height:1.1;margin:0 0 24px 0;color:oklch(0.98 0.004 260)">Your Car Deserves More Than a Wash.</h1>
+        <p style="font-size:18px;line-height:1.6;color:oklch(0.82 0.006 260);margin:0 0 40px 0;max-width:520px">Premium car care and detailing crafted with precision — restoring your vehicle's finish, inside and out, to a standard it deserves.</p>
+        <div style="display:flex;gap:16px;flex-wrap:wrap">
+          <a href="{{ bookUrl }}" target="_blank" rel="noopener" style="background:{{ accentColor }};color:oklch(0.16 0.01 75);padding:17px 34px;font-weight:700;font-size:15px;border-radius:2px;letter-spacing:0.3px" style-hover="opacity:0.88">Book Your Appointment</a>
+          <a href="{{ whatsappUrl }}" target="_blank" rel="noopener" style="border:1px solid oklch(1 0 0 / 0.35);color:oklch(0.97 0.004 260);padding:17px 34px;font-weight:700;font-size:15px;border-radius:2px;letter-spacing:0.3px;display:flex;align-items:center;gap:10px" style-hover="border-color:oklch(1 0 0 / 0.7)">WhatsApp Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="xcc-pad-lg" style="padding:120px 48px;max-width:1400px;margin:0 auto">
+    <div style="text-align:center;max-width:640px;margin:0 auto 72px auto">
+      <div style="font-size:13px;letter-spacing:3px;color:{{ accentColor }};font-weight:700;text-transform:uppercase;margin-bottom:16px">What We Do</div>
+      <h2 style="font-family:'Marcellus',serif;font-size:clamp(30px,4vw,44px);margin:0 0 16px 0">Detailing Services</h2>
+      <p style="color:oklch(0.68 0.006 260);font-size:16px;line-height:1.6;margin:0">A focused range of care built around your vehicle's finish, comfort, and long-term protection.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px">
+      <sc-for list="{{ services }}" as="svc" hint-placeholder-count="6">
+        <div style="background:oklch(0.17 0.005 260);border:1px solid oklch(1 0 0 / 0.06);padding:40px 32px;border-radius:2px;transition:border-color 0.25s ease" style-hover="border-color:oklch(1 0 0 / 0.18)">
+          <div style="width:40px;height:40px;border:1.5px solid {{ accentColor }};transform:rotate(45deg);margin-bottom:28px"></div>
+          <h3 style="font-family:'Marcellus',serif;font-size:22px;margin:0 0 12px 0;color:oklch(0.97 0.004 260)">{{ svc.title }}</h3>
+          <p style="color:oklch(0.65 0.006 260);font-size:15px;line-height:1.65;margin:0">{{ svc.desc }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE -->
+  <section class="xcc-pad-lg" style="padding:100px 48px;background:oklch(0.11 0.005 260)">
+    <div style="max-width:1400px;margin:0 auto">
+      <div style="text-align:center;max-width:640px;margin:0 auto 64px auto">
+        <div style="font-size:13px;letter-spacing:3px;color:{{ accentColor }};font-weight:700;text-transform:uppercase;margin-bottom:16px">The Difference</div>
+        <h2 style="font-family:'Marcellus',serif;font-size:clamp(30px,4vw,44px);margin:0">Why Choose X Car Care</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px">
+        <sc-for list="{{ whyChoose }}" as="w" hint-placeholder-count="4">
+          <div style="text-align:center;padding:0 12px">
+            <div style="width:56px;height:56px;border-radius:50%;border:1.5px solid {{ accentColor }};display:flex;align-items:center;justify-content:center;margin:0 auto 24px auto">
+              <div style="width:10px;height:10px;background:{{ accentColor }};border-radius:50%"></div>
+            </div>
+            <h3 style="font-size:18px;font-weight:700;margin:0 0 10px 0;color:oklch(0.96 0.004 260)">{{ w.title }}</h3>
+            <p style="color:oklch(0.6 0.006 260);font-size:14px;line-height:1.6;margin:0">{{ w.desc }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="xcc-pad-lg" style="padding:120px 48px;max-width:1400px;margin:0 auto">
+    <div style="text-align:center;max-width:640px;margin:0 auto 64px auto">
+      <div style="font-size:13px;letter-spacing:3px;color:{{ accentColor }};font-weight:700;text-transform:uppercase;margin-bottom:16px">Our Work</div>
+      <h2 style="font-family:'Marcellus',serif;font-size:clamp(30px,4vw,44px);margin:0 0 16px 0">Gallery</h2>
+      <p style="color:oklch(0.68 0.006 260);font-size:16px;line-height:1.6;margin:0">A closer look at the finishes we deliver.</p>
+    </div>
+    <div class="xcc-gallery-grid" style="display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,260px);gap:16px">
+      <div class="xcc-gal-big" style="grid-column:span 2;grid-row:span 2"><image-slot id="gal-1" shape="rect" placeholder="Exterior finish, close-up" src="https://images.unsplash.com/photo-1782009064607-9facb439f328?fm=jpg&q=80&w=2000&auto=format&fit=crop" credit="Photo by Bhargav Panchal on Unsplash" credit-href="https://unsplash.com/@bhargavpanchal1986" style="width:100%;height:100%"></image-slot></div>
+      <div style="grid-column:span 1"><image-slot id="gal-2" shape="rect" placeholder="Interior detailing" src="https://images.unsplash.com/photo-1758240931165-60242e5ce08c?fm=jpg&q=80&w=1600&auto=format&fit=crop" credit="Photo by Obi on Unsplash" credit-href="https://unsplash.com/@obionyeador" style="width:100%;height:100%"></image-slot></div>
+      <div style="grid-column:span 1"><image-slot id="gal-3" shape="rect" placeholder="Wheel & tire detail" src="https://images.unsplash.com/photo-1763596554080-0ead6713db60?fm=jpg&q=80&w=1600&auto=format&fit=crop" credit="Photo by Obi on Unsplash" credit-href="https://unsplash.com/@obionyeador" style="width:100%;height:100%"></image-slot></div>
+      <div style="grid-column:span 1"><image-slot id="gal-4" shape="rect" placeholder="Paint correction in progress" style="width:100%;height:100%"></image-slot></div>
+      <div style="grid-column:span 1"><image-slot id="gal-5" shape="rect" placeholder="Luxury vehicle, polished" style="width:100%;height:100%"></image-slot></div>
+    </div>
+  </section>
+
+  <!-- BEFORE / AFTER -->
+  <section class="xcc-pad-lg" style="padding:100px 48px;background:oklch(0.11 0.005 260)">
+    <div style="max-width:1400px;margin:0 auto">
+      <div style="text-align:center;max-width:640px;margin:0 auto 64px auto">
+        <div style="font-size:13px;letter-spacing:3px;color:{{ accentColor }};font-weight:700;text-transform:uppercase;margin-bottom:16px">The Transformation</div>
+        <h2 style="font-family:'Marcellus',serif;font-size:clamp(30px,4vw,44px);margin:0">Before &amp; After</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:48px">
+        <div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;border-radius:2px;overflow:hidden">
+            <div style="position:relative"><image-slot id="ba-1-before" shape="rect" placeholder="BEFORE: dull, dirty paint" style="width:100%;height:340px"></image-slot><div style="position:absolute;top:14px;left:14px;background:oklch(0.1 0.005 260 / 0.75);color:oklch(0.9 0.006 260);font-size:11px;font-weight:700;letter-spacing:1.5px;padding:6px 12px;pointer-events:none">BEFORE</div></div>
+            <div style="position:relative"><image-slot id="ba-1-after" shape="rect" placeholder="AFTER: glossy, clean paint" style="width:100%;height:340px"></image-slot><div style="position:absolute;top:14px;left:14px;background:{{ accentColor }};color:oklch(0.16 0.01 75);font-size:11px;font-weight:700;letter-spacing:1.5px;padding:6px 12px;pointer-events:none">AFTER</div></div>
+          </div>
+          <p style="text-align:center;margin:20px 0 0 0;color:oklch(0.68 0.006 260);font-size:15px">Exterior Paint Restoration</p>
+        </div>
+        <div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;border-radius:2px;overflow:hidden">
+            <div style="position:relative"><image-slot id="ba-2-before" shape="rect" placeholder="BEFORE: dirty interior" style="width:100%;height:340px"></image-slot><div style="position:absolute;top:14px;left:14px;background:oklch(0.1 0.005 260 / 0.75);color:oklch(0.9 0.006 260);font-size:11px;font-weight:700;letter-spacing:1.5px;padding:6px 12px;pointer-events:none">BEFORE</div></div>
+            <div style="position:relative"><image-slot id="ba-2-after" shape="rect" placeholder="AFTER: deep-cleaned interior" style="width:100%;height:340px"></image-slot><div style="position:absolute;top:14px;left:14px;background:{{ accentColor }};color:oklch(0.16 0.01 75);font-size:11px;font-weight:700;letter-spacing:1.5px;padding:6px 12px;pointer-events:none">AFTER</div></div>
+          </div>
+          <p style="text-align:center;margin:20px 0 0 0;color:oklch(0.68 0.006 260);font-size:15px">Interior Deep Clean</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="xcc-pad-lg" style="padding:120px 48px;max-width:1400px;margin:0 auto">
+    <div style="text-align:center;max-width:640px;margin:0 auto 64px auto">
+      <div style="font-size:13px;letter-spacing:3px;color:{{ accentColor }};font-weight:700;text-transform:uppercase;margin-bottom:16px">Client Feedback</div>
+      <h2 style="font-family:'Marcellus',serif;font-size:clamp(30px,4vw,44px);margin:0">What Customers Say</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px">
+      <sc-for list="{{ reviews }}" as="rv" hint-placeholder-count="3">
+        <div style="background:oklch(0.17 0.005 260);border:1px solid oklch(1 0 0 / 0.06);padding:36px 32px;border-radius:2px;position:relative">
+          <sc-if value="{{ showDemoBadges }}">
+            <div style="position:absolute;top:16px;right:16px;font-size:10px;letter-spacing:1px;color:oklch(0.55 0.006 260);border:1px solid oklch(1 0 0 / 0.15);padding:4px 8px;border-radius:2px">DEMO PLACEHOLDER</div>
+          </sc-if>
+          <div style="color:{{ accentColor }};font-size:15px;letter-spacing:2px;margin-bottom:18px">{{ rv.stars }}</div>
+          <p style="color:oklch(0.82 0.006 260);font-size:15px;line-height:1.7;margin:0 0 20px 0">"{{ rv.quote }}"</p>
+          <div style="font-size:14px;font-weight:700;color:oklch(0.92 0.004 260)">{{ rv.name }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="xcc-pad-lg" style="padding:100px 48px;background:oklch(0.11 0.005 260)">
+    <div class="xcc-2col" style="max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center">
+      <div>
+        <div style="font-size:13px;letter-spacing:3px;color:{{ accentColor }};font-weight:700;text-transform:uppercase;margin-bottom:16px">About Us</div>
+        <h2 style="font-family:'Marcellus',serif;font-size:clamp(28px,3.5vw,40px);margin:0 0 24px 0">Care, Down to the Last Detail</h2>
+        <p style="color:oklch(0.72 0.006 260);font-size:16px;line-height:1.8;margin:0 0 20px 0">X Car Care &amp; Detailing is a Nasr City-based studio focused on one thing: giving every vehicle the meticulous attention it deserves. From exterior finishes to interior comfort, each step is handled with care and the right products for the job.</p>
+        <p style="color:oklch(0.72 0.006 260);font-size:16px;line-height:1.8;margin:0">We work closely with every customer to understand their car's needs, so the result isn't just clean — it's cared for.</p>
+      </div>
+      <div style="height:420px"><image-slot id="about-photo" shape="rect" placeholder="Studio / workspace / team at work" style="width:100%;height:100%"></image-slot></div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section id="location" class="xcc-pad-lg" style="padding:120px 48px;max-width:1400px;margin:0 auto">
+    <div class="xcc-2col" style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center">
+      <div>
+        <div style="font-size:13px;letter-spacing:3px;color:{{ accentColor }};font-weight:700;text-transform:uppercase;margin-bottom:16px">Visit Us</div>
+        <h2 style="font-family:'Marcellus',serif;font-size:clamp(30px,4vw,44px);margin:0 0 24px 0">Find X Car Care</h2>
+        <p style="font-size:18px;font-weight:600;color:oklch(0.95 0.004 260);margin:0 0 6px 0">X Car Care &amp; Detailing</p>
+        <p style="font-size:16px;color:oklch(0.68 0.006 260);margin:0 0 32px 0">Nasr City, Cairo, Egypt</p>
+        <div style="display:flex;gap:16px;flex-wrap:wrap">
+          <a href="{{ mapsUrl }}" target="_blank" rel="noopener" style="background:{{ accentColor }};color:oklch(0.16 0.01 75);padding:15px 28px;font-weight:700;font-size:14px;border-radius:2px" style-hover="opacity:0.88">Get Directions</a>
+          <a href="tel:+201111066727" style="border:1px solid oklch(1 0 0 / 0.25);color:oklch(0.95 0.004 260);padding:15px 28px;font-weight:700;font-size:14px;border-radius:2px" style-hover="border-color:oklch(1 0 0 / 0.6)">Call 011 1106 6727</a>
+        </div>
+      </div>
+      <div style="height:380px"><image-slot id="map-embed" shape="rect" placeholder="Google Maps embed — replace with real map" style="width:100%;height:100%"></image-slot></div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="xcc-pad-lg" style="padding:130px 48px;text-align:center;background:linear-gradient(180deg, oklch(0.11 0.005 260), oklch(0.16 0.006 260));border-top:1px solid oklch(1 0 0 / 0.06);border-bottom:1px solid oklch(1 0 0 / 0.06)">
+    <h2 style="font-family:'Marcellus',serif;font-size:clamp(30px,4.5vw,48px);margin:0 0 20px 0;max-width:720px;margin-left:auto;margin-right:auto">Ready to Give Your Car the Care It Deserves?</h2>
+    <p style="color:oklch(0.68 0.006 260);font-size:17px;margin:0 0 44px 0">Reach out today — booking is quick, and we're happy to help.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+      <a href="{{ bookUrl }}" target="_blank" rel="noopener" style="background:{{ accentColor }};color:oklch(0.16 0.01 75);padding:18px 38px;font-weight:700;font-size:15px;border-radius:2px" style-hover="opacity:0.88">Book Your Appointment</a>
+      <a href="{{ whatsappUrl }}" target="_blank" rel="noopener" style="border:1px solid oklch(1 0 0 / 0.3);color:oklch(0.95 0.004 260);padding:18px 38px;font-weight:700;font-size:15px;border-radius:2px" style-hover="border-color:oklch(1 0 0 / 0.7)">WhatsApp Us</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="xcc-pad-lg" style="padding:72px 48px 40px 48px;max-width:1400px;margin:0 auto">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:48px;padding-bottom:48px;border-bottom:1px solid oklch(1 0 0 / 0.08)">
+      <div>
+        <div style="font-family:'Marcellus',serif;font-size:20px;letter-spacing:2px;margin-bottom:16px">X CAR CARE</div>
+        <p style="color:oklch(0.58 0.006 260);font-size:14px;line-height:1.7;margin:0">Premium car care and detailing in Nasr City, Cairo.</p>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:700;letter-spacing:1px;color:oklch(0.85 0.006 260);margin-bottom:18px">QUICK LINKS</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <a href="#services" style="color:oklch(0.58 0.006 260);font-size:14px" style-hover="color:oklch(0.9 0.004 260)">Services</a>
+          <a href="#gallery" style="color:oklch(0.58 0.006 260);font-size:14px" style-hover="color:oklch(0.9 0.004 260)">Gallery</a>
+          <a href="#about" style="color:oklch(0.58 0.006 260);font-size:14px" style-hover="color:oklch(0.9 0.004 260)">About</a>
+          <a href="#location" style="color:oklch(0.58 0.006 260);font-size:14px" style-hover="color:oklch(0.9 0.004 260)">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:700;letter-spacing:1px;color:oklch(0.85 0.006 260);margin-bottom:18px">CONTACT</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <a href="tel:+201111066727" style="color:oklch(0.58 0.006 260);font-size:14px" style-hover="color:oklch(0.9 0.004 260)">011 1106 6727</a>
+          <a href="{{ whatsappUrl }}" target="_blank" rel="noopener" style="color:oklch(0.58 0.006 260);font-size:14px" style-hover="color:oklch(0.9 0.004 260)">WhatsApp</a>
+          <span style="color:oklch(0.58 0.006 260);font-size:14px">Nasr City, Cairo, Egypt</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:700;letter-spacing:1px;color:oklch(0.85 0.006 260);margin-bottom:18px">FOLLOW</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <a href="#" style="color:oklch(0.58 0.006 260);font-size:14px" style-hover="color:oklch(0.9 0.004 260)">Instagram</a>
+          <a href="#" style="color:oklch(0.58 0.006 260);font-size:14px" style-hover="color:oklch(0.9 0.004 260)">Facebook</a>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center;color:oklch(0.45 0.006 260);font-size:13px;margin:32px 0 0 0">© 2026 X Car Care &amp; Detailing. All rights reserved.</p>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440},&quot;accentColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;oklch(0.72 0.13 75)&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;oklch(0.72 0.13 75)&quot;,&quot;oklch(0.75 0.12 95)&quot;,&quot;oklch(0.7 0.1 40)&quot;]},&quot;bookingMessage&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Hi! I'd like to book an appointment for my car at X Car Care &amp; Detailing.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Booking&quot;},&quot;showDemoBadges&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Reviews&quot;}}">
+class Component extends DCLogic {
+  // ---- SINGLE SOURCE OF TRUTH: business data ----
+  // Edit values here to update phone, WhatsApp, location, services, etc.
+  data = {
+    phoneDisplay: '011 1106 6727',
+    phoneIntl: '+201111066727',
+    whatsappNumber: '201111066727',
+    location: 'Nasr City, Cairo, Egypt',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=X+Car+Care+%26+Detailing+Nasr+City+Cairo+Egypt',
+    services: [
+      { title: 'Exterior Detailing', desc: 'Hand wash, decontamination, and finishing to restore a clean, even shine across the body.' },
+      { title: 'Interior Detailing', desc: 'Deep cleaning of seats, carpets, and trim to refresh the cabin inside and out.' },
+      { title: 'Paint Correction', desc: 'Careful polishing to reduce swirl marks and light imperfections in the clear coat.' },
+      { title: 'Ceramic Coating', desc: 'A durable protective layer that helps guard the paint and keeps it easier to maintain.' },
+      { title: 'Paint Protection', desc: 'Added protection against everyday wear to help preserve your car\u2019s finish over time.' },
+      { title: 'Deep Cleaning', desc: 'A thorough top-to-bottom clean for vehicles that need extra attention.' }
+    ],
+    whyChoose: [
+      { title: 'Professional Care', desc: 'Every vehicle is handled with a consistent, careful process from start to finish.' },
+      { title: 'Attention to Detail', desc: 'We focus on the small things that make the biggest difference in the final result.' },
+      { title: 'Premium Finish', desc: 'Quality products and techniques aimed at a lasting, high-end finish.' },
+      { title: 'Customer Satisfaction', desc: 'We work with you to make sure the result matches what your car needs.' }
+    ],
+    reviews: [
+      { stars: '★★★★★', quote: 'Customer review will appear here.', name: 'Demo Customer' },
+      { stars: '★★★★★', quote: 'Customer review will appear here.', name: 'Demo Customer' },
+      { stars: '★★★★★', quote: 'Customer review will appear here.', name: 'Demo Customer' }
+    ]
+  };
+
+  state = { mobileMenuOpen: false, scrolled: false };
+
+  componentDidMount() {
+    this._onScroll = () => this.setState({ scrolled: window.scrollY > 20 });
+    window.addEventListener('scroll', this._onScroll);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._onScroll);
+  }
+
+  toggleMobileMenu = () => this.setState(s => ({ mobileMenuOpen: !s.mobileMenuOpen }));
+  closeMobileMenu = () => this.setState({ mobileMenuOpen: false });
+
+  renderVals() {
+    const accentColor = this.props.accentColor || 'oklch(0.72 0.13 75)';
+    const bookingMessage = this.props.bookingMessage || "Hi! I'd like to book an appointment for my car at X Car Care & Detailing.";
+    const showDemoBadges = this.props.showDemoBadges ?? true;
+    const wa = this.data.whatsappNumber;
+    return {
+      accentColor,
+      showDemoBadges,
+      services: this.data.services,
+      whyChoose: this.data.whyChoose,
+      reviews: this.data.reviews,
+      mapsUrl: this.data.mapsUrl,
+      whatsappUrl: `https://wa.me/${wa}?text=${encodeURIComponent("Hi! I have a question about your services.")}`,
+      bookUrl: `https://wa.me/${wa}?text=${encodeURIComponent(bookingMessage)}`,
+      mobileMenuOpen: this.state.mobileMenuOpen,
+      toggleMobileMenu: this.toggleMobileMenu,
+      closeMobileMenu: this.closeMobileMenu,
+      navBg: this.state.scrolled ? 'oklch(0.12 0.005 260 / 0.92)' : 'oklch(0.12 0.005 260 / 0)'
+    };
+  }
+}
+</script>
+</body>
+</html>
